@@ -27,4 +27,4 @@ npm run typecheck; npm test      # content, engine, balance sim, audio, enemies
 npm run build
 ```
 
-The games-site card clip: `C:\dev\DungeonJoe\deploy\previews\recipes\RelentlessTear.mjs`.
+The games-site card clip: `C:\dev\GamesSite\deploy\previews\recipes\RelentlessTear.mjs`.
