@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "relentlesstear",
+  "name": "Relentless Tear",
+  "tagline": "A story RPG with reactive turn-based combat: dodge, parry and jump every blow",
+  "goal": "The Loom's Gauntlet: start in the day's region and fight its battles back to back, then the bosses, then on to the next region, as far as you can before time runs out. Lose a fight and the run is over.",
+  "scoring": "10 × its level for every enemy beaten, 1,000 for every boss, 500 for every region cleared. Mend the whole Loom: +10 per second left.",
+  "maxScore": 2000000,
+  "pick": [2, 3],
+  "modifiers": [
+    { "id": "glass", "name": "Glass Thread", "text": "Your party has a third of its health, but every hit it lands is worth two and a half." },
+    { "id": "stuffed", "name": "Overstuffed", "text": "Every enemy has two and a half times the health, and is worth twice the points." },
+    { "id": "spool", "name": "Full Spool", "text": "Everyone starts every fight with a full 9 AP." },
+    { "id": "woven", "name": "Woven Together", "text": "The Weave meter starts every fight full: open with a Weave Art.", "excludes": ["solo"] },
+    { "id": "lucky", "name": "Lucky Needles", "text": "Half of all hits are critical, yours and theirs." },
+    { "id": "quick", "name": "Quickstep", "text": "Your party is 60% faster: more turns for you, fewer for them.", "excludes": ["hurried"] },
+    { "id": "hurried", "name": "Hurried Hems", "text": "Every enemy is 60% faster. Parry like you mean it.", "excludes": ["quick"] },
+    { "id": "dry", "name": "Empty Satchel", "text": "No tinctures and no items. Bring your own luck.", "excludes": ["stocked"] },
+    { "id": "stocked", "name": "Bottomless Satchel", "text": "Nine of every tincture and item, filled up before every fight.", "excludes": ["dry"] },
+    { "id": "bossrush", "name": "Boss Rush", "text": "Only the bosses, one after another, region after region." },
+    { "id": "under", "name": "Under-Threaded", "text": "Your party is four levels below where the story has it." },
+    { "id": "solo", "name": "Lone Thread", "text": "Ash fights alone, with three times the health and half again the punch.", "excludes": ["woven"] },
+    { "id": "unthreaded", "name": "Unthreaded", "text": "The hardest difficulty, and every enemy is worth double." },
+    { "id": "inside", "name": "Inside Out", "text": "Every enemy's weaknesses and resistances swap places." }
+  ]
+}
