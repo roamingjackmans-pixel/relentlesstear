@@ -18,6 +18,10 @@ saves and the co-op relay are Shoallhell's server (game id `rt`, `C:\dev\Shoallh
   the whole campaign with AI and prints party vs enemy levels per region. Knobs: `ENEMY_HP_SCALE`/`BOSS_HP_SCALE`
   in `src/battle/engine.ts`, `xpToNext` in `src/data/characters.ts`.
 - Everything visual is drawn in code; everything audible is synthesized (`src/audio`). No asset files.
+- FlashGames (`?flash=`, `src/flash/`, `C:\dev\FlashGames\docs\PROTOCOL.md`): the Loom's Gauntlet, the campaign's fights
+  back to back from the day's region. It must never read or write the save, profile or account (`game.flash` turns
+  off persist and tutorials). `src/flash/flash-run.js` is the FlashGames SDK copied unchanged. Keep
+  `public/flash.json` in step with `src/flash/mods.ts` (`tests/flash.test.ts` checks) and its ids stable once live.
 
 ## Commands
 

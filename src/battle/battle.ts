@@ -343,8 +343,10 @@ export class Battle {
     this.done(r);
   }
 
-  private wait(ms: number): Promise<void> {
-    return sleep(ms / this.speedUp);
+  private async wait(ms: number): Promise<void> {
+    await sleep(ms / this.speedUp);
+    // a FlashGames run whose time is up: the battle stops here for good
+    if (this.game.flash?.frozen) await new Promise(() => {});
   }
 
   private say(text: string, color = '#ffe08a'): void {

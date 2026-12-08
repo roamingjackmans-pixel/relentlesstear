@@ -1,4 +1,6 @@
 // Relentless Tear: boot. One canvas for the world, one DOM layer for the UI, one Game.
+// the FlashGames SDK (window.FlashRun; inactive without ?flash=…), before anything looks at it
+import './flash/flash-run.js';
 import { audio } from './audio';
 import { input } from './core/input';
 import { Game } from './game/game';
@@ -31,4 +33,5 @@ game.start();
 
 // wait (briefly) for the storybook fonts so the first canvas text uses them
 const fonts = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve();
-void fonts.then(() => showTitle(game));
+// a FlashGames run (?flash=…, src/flash) skips the title, sign-in and saves and goes straight into the gauntlet
+void fonts.then(() => (window.FlashRun?.active ? import('./flash/boot').then((m) => m.flashBoot(game)) : showTitle(game)));

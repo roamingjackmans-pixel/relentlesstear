@@ -31,6 +31,15 @@ import { GuestMirror, HostSync } from './sync';
 
 export type Mode = 'title' | 'explore' | 'battle' | 'worldmap' | 'credits' | 'void';
 
+/** A FlashGames run (src/flash): no saves, no tutorials, no reward screens; every battle is tweaked by the day's modifiers. */
+export interface FlashHooks {
+  theme: ThemeId;
+  frozen: boolean;
+  tweak(st: BState, items: Record<string, number>): void;
+  /** the party for a fight, when the run's modifiers decide it (Lone Thread) */
+  party?: CharId[];
+}
+
 const LOCAL_KEY = 'rt.profile';
 
 export class Game {
@@ -66,6 +75,7 @@ export class Game {
   private playStart = 0;
   private fps = { frames: 0, t: 0, slow: 0 };
   titleBg: ((ctx: CanvasRenderingContext2D, dt: number) => void) | null = null;
+  flash: FlashHooks | null = null;
 
   constructor(view: View) {
     this.view = view;
@@ -163,6 +173,7 @@ export class Game {
 
   /** Save now (local immediately, cloud debounced). */
   persist(): Promise<void> {
+    if (this.flash) return Promise.resolve(); // a FlashGames run never saves
     if (this.net && !this.net.isHost) return Promise.resolve(); // guests never write the host's save
     if (this.save) {
       this.save.updated = Date.now();
@@ -290,7 +301,7 @@ export class Game {
         break;
       case 'battle':
         if (this.battleScr) {
-          this.battleScr.update(dt);
+          if (!this.flash?.frozen) this.battleScr.update(dt);
           this.battleScr.draw(ctx, dt);
         }
         break;
@@ -410,6 +421,7 @@ export class Game {
   }
 
   tutorialOnce(id: string): Promise<void> {
+    if (this.flash) return Promise.resolve();
     if (this.net && !this.net.isHost && ['move', 'waystitch', 'worldmap', 'camp'].includes(id)) return Promise.resolve();
     const p = tutorial(id, this.tutSeen);
     void this.persist();
@@ -646,7 +658,7 @@ export class Game {
   private async fight(encId: string, first: 'party' | 'enemy' | null, noFlee = false): Promise<BState['phase']> {
     const enc = noFlee ? { ...ENCOUNTERS[encId], noFlee: true } : ENCOUNTERS[encId];
     const s = this.save;
-    const party = this.partyFor(encId);
+    const party = this.flash?.party ?? this.partyFor(encId);
     const ctrl: Partial<Record<CharId, string>> = {};
     if (this.coop) {
       for (const id of party) {
@@ -666,9 +678,10 @@ export class Game {
     const items: Record<string, number> = {};
     for (const [k, n] of Object.entries(s.tinct)) items[k] = n;
     for (const id of ['honey_bun', 'smelling_salts', 'spool_of_will', 'golden_thread', 'ember_vial', 'frost_vial', 'storm_vial']) if (s.inv[id]) items[id] = s.inv[id];
-    const theme: ThemeId = this.explore?.spec.theme ?? 'village_autumn';
+    const theme: ThemeId = this.flash?.theme ?? this.explore?.spec.theme ?? 'village_autumn';
     const music: TrackId = enc.boss ? 'boss' : s.chapter >= 5 ? 'battle2' : 'battle';
     const st = createBattle(s, enc, { seed: (Math.random() * 2 ** 31) | 0, first, ctrl, party }, theme, music);
+    this.flash?.tweak(st, items);
     // transition: a thread pulls tight across the screen
     audio.sfx('tear_rip', { vol: 0.5 });
     this.fx.flash('#fff6e0', 220);
@@ -694,6 +707,11 @@ export class Game {
     }
     const rw = applyRewards(fin, s, this.profile, 'host', enc);
     this.net?.battleEnded(result, fin, rw);
+    if (this.flash) {
+      this.battleScr = null;
+      this.mode = 'void';
+      return result;
+    }
     if (result === 'won') await showRewards(this, rw);
     else if (rw.classes.length) for (const c of rw.classes) toast(`Class unlocked: ${CLASS_MAP[c]?.name}`);
     if (result !== 'lost' || this.cutDepth > 0) {
