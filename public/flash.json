@@ -21,6 +21,8 @@
     { "id": "under", "name": "Under-Threaded", "text": "Your party is four levels below where the story has it." },
     { "id": "solo", "name": "Lone Thread", "text": "Ash fights alone, with three times the health and half again the punch.", "excludes": ["woven"] },
     { "id": "unthreaded", "name": "Unthreaded", "text": "The hardest difficulty, and every enemy is worth double." },
-    { "id": "inside", "name": "Inside Out", "text": "Every enemy's weaknesses and resistances swap places." }
+    { "id": "inside", "name": "Inside Out", "text": "Every enemy's weaknesses and resistances swap places." },
+    { "id": "loose", "name": "Loose Stitches", "text": "Every enemy's Break bar is a quarter of its length: they fall apart if you look at them hard." },
+    { "id": "norest", "name": "No Rest for the Woven", "text": "Nobody gets their breath back between fights, but every enemy is worth double." }
   ]
 }

@@ -10,7 +10,7 @@ import type { CharId } from '../src/data/types';
 import { registerPatterns } from '../src/game/rewards';
 import { newSave } from '../src/game/state';
 import { enterLeg, LEGS, regionFights, regionLevel, START_LEGS } from '../src/flash/gauntlet';
-import { FLASH_MODS, tweakBattle } from '../src/flash/mods';
+import { enemyPoints, FLASH_MODS, tweakBattle } from '../src/flash/mods';
 
 registerPatterns();
 const FJ = JSON.parse(readFileSync(new URL('../public/flash.json', import.meta.url), 'utf8')) as {
@@ -85,6 +85,9 @@ describe('flash', () => {
     const inside = battleFor(['inside'], enc, 1);
     expect(pick(inside, 'enemy')[0]!.weak).toEqual(pick(base, 'enemy')[0]!.resist);
     expect(battleFor(['unthreaded'], enc, 1).difficulty).toBe('unthreaded');
+    expect(pick(battleFor(['loose'], enc, 1), 'enemy')[0]!.breakHp).toBe(Math.round(pick(base, 'enemy')[0]!.breakHp / 4));
+    expect(enemyPoints(5, ['norest'])).toBe(100);
+    expect(enemyPoints(5, ['norest', 'stuffed', 'unthreaded'])).toBe(400);
   });
 
   it('every pair of modifiers that may go together makes a battle the AI can play to the end', () => {

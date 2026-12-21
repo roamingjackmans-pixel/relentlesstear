@@ -26,6 +26,8 @@ export const FLASH_MODS: FlashMod[] = [
   { id: 'solo', name: 'Lone Thread', text: 'Ash fights alone, with three times the health and half again the punch.', excludes: ['woven'] },
   { id: 'unthreaded', name: 'Unthreaded', text: 'The hardest difficulty, and every enemy is worth double.' },
   { id: 'inside', name: 'Inside Out', text: 'Every enemy\'s weaknesses and resistances swap places.' },
+  { id: 'loose', name: 'Loose Stitches', text: 'Every enemy\'s Break bar is a quarter of its length: they fall apart if you look at them hard.' },
+  { id: 'norest', name: 'No Rest for the Woven', text: 'Nobody gets their breath back between fights, but every enemy is worth double.' },
 ];
 
 export const BATTLE_ITEMS = ['honey_bun', 'smelling_salts', 'spool_of_will', 'golden_thread', 'ember_vial', 'frost_vial', 'storm_vial'];
@@ -54,6 +56,7 @@ export function tweakBattle(st: BState, mods: readonly string[]): void {
         u.hp = Math.round(u.hp * 2.5);
         u.breakHp = Math.round(u.breakHp * 2.5);
       }
+      if (on('loose')) u.breakHp = Math.max(1, Math.round(u.breakHp / 4));
       if (on('hurried')) u.spd = Math.round(u.spd * 1.6);
       if (on('lucky')) u.crit = 0.5;
       if (on('spool')) u.ap = MAX_AP;
@@ -67,5 +70,5 @@ export function tweakBattle(st: BState, mods: readonly string[]): void {
 
 /** points for one enemy beaten */
 export function enemyPoints(level: number, mods: readonly string[]): number {
-  return level * 10 * (mods.includes('stuffed') ? 2 : 1) * (mods.includes('unthreaded') ? 2 : 1);
+  return level * 10 * (mods.includes('stuffed') ? 2 : 1) * (mods.includes('unthreaded') ? 2 : 1) * (mods.includes('norest') ? 2 : 1);
 }

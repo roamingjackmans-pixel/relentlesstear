@@ -131,7 +131,7 @@ export async function flashBoot(game: Game): Promise<void> {
         return;
       }
       // a breather between fights: everyone gets a quarter of their health back (the fallen get up with it)
-      for (const id of s.roster) s.chars[id].hpFrac = Math.min(1, s.chars[id].hpFrac + 0.25);
+      if (!on('norest')) for (const id of s.roster) s.chars[id].hpFrac = Math.min(1, s.chars[id].hpFrac + 0.25);
     }
     cleared++;
     score += 500;
